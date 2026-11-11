@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>CPU Scheduling Eval · Hanna Qahoush</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -50,7 +50,7 @@
     </p>
 
     <!-- GitHub link -->
-    <a href="https://github.com/omar0-5/Operating-System-Project/tree/main" target="_blank"
+    <a href="https://github.com/omar0-5/Operating-System-Project/tree/main" target="_blank" rel="noopener noreferrer"
        class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#6fd6df]/40 text-[#6fd6df] hover:bg-[#6fd6df]/10 rounded-xl mono text-sm transition-colors">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
@@ -107,7 +107,7 @@
           <p class="font-semibold text-sm text-[#dfe3e4]">Shortest Job First (SJF)</p>
           <span class="mono text-[10px] text-[#849495] border border-[#3a494a] px-2 py-0.5 rounded">Non-Preemptive</span>
         </div>
-        <p class="text-xs text-[#849495]">At each decision point, picks the arrived process with the smallest burst time. Optimal for minimizing average waiting time but requires knowing burst time in advance.</p>
+        <p class="text-xs text-[#849495]">At each decision point, picks the arrived process with the smallest burst time. Keeps average waiting time low without preemption, but requires knowing burst time in advance.</p>
       </div>
 
       <div class="p-4 bg-[#1b2021] rounded-xl space-y-1">
@@ -154,8 +154,8 @@
       <table>
         <thead><tr><th>Algorithm</th><th>Avg Waiting Time</th><th>Avg Turnaround Time</th><th>Rank</th></tr></thead>
         <tbody class="text-[#b9caca]">
-          <tr><td>SJF</td><td class="t-green font-semibold">4.4</td><td class="t-green font-semibold">8.8</td><td><span class="mono text-xs bg-[#4ade80]/10 text-[#4ade80] border border-[#4ade80]/20 px-2 py-0.5 rounded">Best</span></td></tr>
-          <tr><td>SRTF</td><td class="t-green">5.2</td><td class="t-green">9.6</td><td><span class="mono text-xs text-[#849495]">2nd</span></td></tr>
+          <tr><td>SRTF</td><td class="t-green font-semibold">4.4</td><td class="t-green font-semibold">8.8</td><td><span class="mono text-xs bg-[#4ade80]/10 text-[#4ade80] border border-[#4ade80]/20 px-2 py-0.5 rounded">Best</span></td></tr>
+          <tr><td>SJF</td><td class="t-green">5.2</td><td class="t-green">9.6</td><td><span class="mono text-xs text-[#849495]">2nd</span></td></tr>
           <tr><td>FCFS</td><td class="t-yellow">5.8</td><td class="t-yellow">10.2</td><td><span class="mono text-xs text-[#849495]">3rd</span></td></tr>
           <tr><td>Priority</td><td class="t-yellow">6.4</td><td class="t-yellow">10.8</td><td><span class="mono text-xs text-[#849495]">4th</span></td></tr>
           <tr><td>Round Robin</td><td class="t-red">9.4</td><td class="t-red">13.8</td><td><span class="mono text-xs text-[#849495]">5th</span></td></tr>
@@ -170,11 +170,11 @@
     <div class="space-y-3">
       <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
         <span class="material-symbols-outlined text-[#4ade80] text-sm mt-0.5">emoji_events</span>
-        <div><p class="font-semibold text-sm text-[#dfe3e4]">SJF is optimal for waiting time</p><p class="text-xs text-[#849495]">Always picks the shortest available job, minimizing time other processes spend waiting — but requires knowing burst time in advance.</p></div>
+        <div><p class="font-semibold text-sm text-[#dfe3e4]">Shortest-job policies win on waiting time</p><p class="text-xs text-[#849495]">SRTF had the lowest averages (4.4 waiting, 8.8 turnaround), ahead of non-preemptive SJF (5.2 and 9.6): preempting for shorter arrivals cuts waiting further. Both require knowing burst time in advance.</p></div>
       </div>
       <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
         <span class="material-symbols-outlined text-[#00f5ff] text-sm mt-0.5">info</span>
-        <div><p class="font-semibold text-sm text-[#dfe3e4]">Round Robin trades efficiency for fairness</p><p class="text-xs text-[#849495]">Highest waiting time due to quantum overhead, but guarantees every process gets CPU time — ideal for interactive and time-sharing systems.</p></div>
+        <div><p class="font-semibold text-sm text-[#dfe3e4]">Round Robin trades efficiency for fairness</p><p class="text-xs text-[#849495]">Highest waiting time here, because every process waits through the others' time slices — but it guarantees every process gets CPU time — ideal for interactive and time-sharing systems.</p></div>
       </div>
       <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
         <span class="material-symbols-outlined text-[#fbbf24] text-sm mt-0.5">warning</span>

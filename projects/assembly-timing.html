@@ -6,7 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>Assembly Timing Game · Hanna Qahoush</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
     rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
@@ -106,14 +106,15 @@
       <h2 class="mono text-sm text-[#00f5ff] uppercase tracking-widest border-b border-[#3a494a] pb-3">Project Overview
       </h2>
       <p class="text-[#b9caca] leading-relaxed">
-        The game presents the player with a random target time between 0 and 30 seconds. After pressing spacebar to
-        begin, a background timer starts running in the CPU. The player then presses spacebar a second time when they
-        believe the target duration has elapsed. The program calculates the actual elapsed time, compares it to the
-        target, and displays an accuracy rating.
+        The game shows the player a random target time between 1 and 30 seconds. The player presses spacebar to
+        start the timer, counts in their head, and presses spacebar again when they believe the target duration has
+        elapsed. The program reads the BIOS clock at both presses, converts the tick difference to seconds, compares
+        it to the target, and displays an accuracy rating.
       </p>
       <p class="text-[#b9caca] leading-relaxed">
         The entire program is written in 8086 Assembly using only low-level CPU instructions — no standard libraries.
-        Timing is handled using hardware interrupt loops, and all I/O is done via DOS interrupts.
+        Timing comes from the BIOS system clock (INT 1Ah), which ticks about 18.2 times per second, and all keyboard
+        and screen I/O goes through DOS interrupts (INT 21h). The same tick counter seeds the random target time.
       </p>
     </div>
 
@@ -125,14 +126,14 @@
           <span class="material-symbols-outlined text-[#00f5ff] text-sm mt-0.5">check_circle</span>
           <div>
             <p class="font-semibold text-sm text-[#dfe3e4]">Random Time Generation</p>
-            <p class="text-xs text-[#849495]">Target time (0–30s) shown at the start of each round</p>
+            <p class="text-xs text-[#849495]">Target time (1–30s) derived from the BIOS tick counter each round</p>
           </div>
         </div>
         <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
           <span class="material-symbols-outlined text-[#00f5ff] text-sm mt-0.5">check_circle</span>
           <div>
-            <p class="font-semibold text-sm text-[#dfe3e4]">Background Timer</p>
-            <p class="text-xs text-[#849495]">CPU counting loop starts on first spacebar press</p>
+            <p class="font-semibold text-sm text-[#dfe3e4]">BIOS Clock Timing</p>
+            <p class="text-xs text-[#849495]">Tick count read via INT 1Ah at start and stop, then converted to seconds</p>
           </div>
         </div>
         <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
@@ -146,7 +147,7 @@
           <span class="material-symbols-outlined text-[#00f5ff] text-sm mt-0.5">check_circle</span>
           <div>
             <p class="font-semibold text-sm text-[#dfe3e4]">Accuracy Rating</p>
-            <p class="text-xs text-[#849495]">SUPER / GOOD / TRY HARDER based on how close you were</p>
+            <p class="text-xs text-[#849495]">SUPER (within 2s), GOOD (within 5s), or TRY HARDER</p>
           </div>
         </div>
         <div class="flex items-start gap-3 p-3 bg-[#1b2021] rounded-xl">
@@ -184,12 +185,12 @@
     <!-- Screenshots -->
     <div class="space-y-4">
       <h2 class="mono text-sm text-[#00f5ff] uppercase tracking-widest">Screenshots</h2>
-      <div class="grid md:grid-rows-3 gap-4">
-        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu (3).png"
+      <div class="grid gap-4">
+        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu%20(3).png"
             alt="Welcome Screen" class="w-full rounded-xl" /></div>
-        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu (1).png"
+        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu%20(1).png"
             alt="Target Time" class="w-full rounded-xl" /></div>
-        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu (2).png"
+        <div class="glass rounded-xl aspect-video flex items-center justify-center"><img src="img/emu%20(2).png"
             alt="Result" class="w-full rounded-xl" /></div>
       </div>
     </div>
